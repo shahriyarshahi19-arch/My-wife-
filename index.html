@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Diyaji</title>
+    <style>
+        :root {
+            --bg-color: #f8f0e5; /* Soft aesthetic background */
+            --trunk-color: #4a7c44;
+            --text-color: #333;
+            --accent-pink: #ff4d6d;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            width: 90%;
+            max-width: 1000px;
+            gap: 40px;
+        }
+
+        /* --- THE TREE --- */
+        .canvas-container {
+            position: relative;
+            width: 400px;
+            height: 450px;
+            flex-shrink: 0;
+        }
+
+        .trunk {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            width: 8px;
+            height: 0;
+            background: var(--trunk-color);
+            border-radius: 10px;
+            transform: translateX(-50%);
+            animation: growTrunk 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            z-index: 1;
+        }
+
+        @keyframes growTrunk {
+            to { height: 180px; }
+        }
+
+        /* --- THE HEARTS --- */
+        .leaf {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+            transform: scale(0) rotate(-45deg);
+        }
+
+        .leaf::before, .leaf::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: inherit;
+            border-radius: 50%;
+        }
+        .leaf::before { top: -6px; left: 0; }
+        .leaf::after { left: 6px; top: 0; }
+
+        .bloom {
+            animation: bloomHeart 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes bloomHeart {
+            to { opacity: 1; transform: scale(1) rotate(-45deg); }
+        }
+
+        /* --- THE TEXT --- */
+        .text-container {
+            flex-grow: 1;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: textFadeIn 1.5s 3s forwards ease-out;
+            max-width: 450px;
+        }
+
+        @keyframes textFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-color);
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .message::before {
+            content: "“";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 3rem;
+            color: var(--accent-pink);
+            opacity: 0.2;
+        }
+
+        strong {
+            color: var(--accent-pink);
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .main-wrapper { flex-direction: column; text-align: center; }
+            .canvas-container { height: 350px; width: 300px; }
+            .text-container { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="canvas-container" id="tree-box">
+        <div class="trunk"></div>
+    </div>
+
+    <div class="text-container">
+        <div class="message">
+            <strong>I love you my diyaji,</strong>
+            Apne amr everything, amr most precious, most special person. 
+            Je person re anytime lose kortam sainh. <br><br>
+            I have a fear of losing you, that's why I act abnormal. 
+            I want you forever in my whole life, you are my heartbeat. 
+            I can't live anymore without you.
+        </div>
+    </div>
+</div>
+
+<script>
+    const container = document.getElementById('tree-box');
+    const colors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#c9184a', '#ffb3c1', '#fae1dd'];
+
+    function createTree() {
+        const totalHearts = 120; // High density for professional look
+        
+        for (let i = 0; i < totalHearts; i++) {
+            setTimeout(() => {
+                const leaf = document.createElement('div');
+                leaf.className = 'leaf bloom';
+                
+                // Professional Heart Shape Algorithm (Parametric)
+                const t = Math.random() * 2 * Math.PI;
+                const r = Math.random() * 8; // Random spread within heart
+                
+                // X and Y positions centered around the top of the trunk
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+                
+                const finalX = 200 + (x * r);
+                const finalY = 220 + (y * r);
+
+                leaf.style.left = `${finalX}px`;
+                leaf.style.top = `${finalY}px`;
+                leaf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Staggered delay for "growing" effect
+                leaf.style.animationDelay = `${Math.random() * 2}s`;
+                
+                container.appendChild(leaf);
+            }, 1200); // Starts blooming after trunk is halfway done
+        }
+    }
+
+    window.onload = createTree;
+</script>
+
+</body>
+</html>
